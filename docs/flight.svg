@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="264" viewBox="0 0 740 264" fill="none">
+<defs>
+ <linearGradient id="sail" x1=".35" y1=".2" x2=".6" y2="1"><stop stop-color="#f1ffd4"/><stop offset=".52" stop-color="#cdff77"/><stop offset="1" stop-color="#a9f24c"/></linearGradient>
+ <linearGradient id="wing" x1="0" x2="1" y1=".15" y2=".72"><stop stop-color="#e2ff9d"/><stop offset=".48" stop-color="#b7f966"/><stop offset=".93" stop-color="#7ecc38"/></linearGradient>
+ <linearGradient id="fold" x1=".2" y1="1" x2=".75" y2=".1"><stop stop-color="#548326"/><stop offset="1" stop-color="#223c16"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#000"/><stop offset=".37" stop-color="#fff"/></linearGradient>
+ <mask id="mask"><rect width="740" height="264" fill="url(#fade)"/></mask>
+ <radialGradient id="glow"><stop stop-color="#a1e74b" stop-opacity=".24"/><stop offset="1" stop-color="#7dcd2a" stop-opacity="0"/></radialGradient>
+ <pattern id="speck" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#c6fe6b" opacity=".24"/></pattern>
+ <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#e9ffcd"/>
+ <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" stitchTiles="stitch"/></filter>
+ <clipPath id="plane"><path d="m327 102 274-73-88 183-80-56-49 38-1-63z"/></clipPath>
+</defs>
+<g mask="url(#mask)">
+<ellipse cx="513" cy="154" rx="365" ry="235" fill="url(#glow)"/>
+<rect width="740" height="264" fill="url(#speck)"/>
+<g stroke="#bbff6b" opacity=".2" stroke-width=".8" transform="rotate(-24 497 138)">
+<ellipse cx="497" cy="138" rx="185" ry="101"/>
+<ellipse cx="497" cy="138" rx="226" ry="138"/>
+<ellipse cx="497" cy="138" rx="269" ry="175"/>
+<ellipse cx="497" cy="138" rx="311" ry="211"/>
+</g>
+<g stroke="#9be050" fill="none" opacity=".35" stroke-width=".65">
+<path d="M60 270 C338 170,507 370,780 72"/>
+<path d="M68 275 C342 176,503 368,780 79"/>
+<path d="M76 280 C346 182,499 366,780 86"/>
+<path d="M84 285 C350 188,495 364,780 93"/>
+<path d="M92 290 C354 194,491 362,780 100"/>
+<path d="M100 295 C358 200,487 360,780 107"/>
+<path d="M108 300 C362 206,483 358,780 114"/>
+<path d="M116 305 C366 212,479 356,780 121"/>
+<path d="M124 310 C370 218,475 354,780 128"/>
+<path d="M132 315 C374 224,471 352,780 135"/>
+<path d="M140 320 C378 230,467 350,780 142"/>
+<path d="M148 325 C382 236,463 348,780 149"/>
+<path d="M156 330 C386 242,459 346,780 156"/>
+<path d="M164 335 C390 248,455 344,780 163"/>
+<path d="M172 340 C394 254,451 342,780 170"/>
+<path d="M180 345 C398 260,447 340,780 177"/>
+<path d="M188 350 C402 266,443 338,780 184"/>
+</g>
+<path d="M24 194C140 246 267 176 254 129C239 76 155 161 237 183C283 196 320 177 353 154" stroke="#b5ef7a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 8"/>
+<g transform="rotate(-4 475 133)">
+<path d="m327 102 274-73-88 183-80-56-49 38-1-63z" fill="#0e1409" opacity=".32" transform="translate(4 14)"/>
+<path d="M383 131 601 29 384 194Z" fill="url(#fold)"/>
+<path d="m384 194 26-56 191-109z" fill="#7cbb3a"/>
+<path d="M327 102 601 29 383 131Z" fill="url(#sail)"/>
+<path d="M410 138 601 29 513 212Z" fill="url(#wing)"/>
+<path d="M327 102 601 29 410 138 513 212M383 131 601 29" stroke="#f1ffdf" stroke-width="1.65" stroke-linejoin="round"/>
+<path d="M384 194 410 138" stroke="#ccfe7d" stroke-width="1.2"/>
+<g clip-path="url(#plane)" opacity=".13"><rect x="325" width="280" height="230" filter="url(#texture)"/></g>
+</g>
+<use href="#star" transform="translate(627 138) scale(1.05)"/><use href="#star" transform="translate(312 58) scale(.82)"/>
+<use href="#star" transform="translate(665 56) scale(.52)"/><use href="#star" transform="translate(312 224) scale(.43)"/><use href="#star" transform="translate(498 26) scale(.37)"/>
+<circle cx="217" cy="69" r="3" fill="#b4ec6e"/><circle cx="683" cy="190" r="4" fill="#b4ec6e"/><circle cx="625" cy="202" r="2" fill="#fff"/>
+</g></svg>

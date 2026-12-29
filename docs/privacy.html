@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy · Profile Desk</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body>
+    <main class="privacy">
+      <a href="./" class="brand"><img src="mark.svg" alt="" />Profile Desk</a>
+      <div class="box pad">
+        <h1>Privacy<span>.</span></h1>
+        <p>
+          Profile Desk is a single-member tool. Each installation belongs to the person who deploys it.
+        </p>
+        <h2>Browser demo</h2>
+        <p>
+          Demo mode processes drafts, images and simulated jobs in browser memory. It sends no content to
+          LinkedIn or the hosted API. Reloading clears demo jobs. The site host may log requests for the
+          page and static assets.
+        </p>
+        <h2>Hosted workspace</h2>
+        <p>
+          The owner signs in with a session cookie lasting up to 30 days. Locking the workspace revokes
+          that session. Connection uses LinkedIn to retrieve the member ID, display name and
+          authorization token. Vercel provides hosting and private storage. Profile Desk encrypts the
+          stored record. Hosting providers may process request metadata.
+        </p>
+        <p>
+          Preview requests are processed in memory on the hosted service. Queueing stores post text,
+          timing and any normalized image and alt text. Live publication sends the approved content to
+          LinkedIn and makes it public on the connected member’s profile.
+        </p>
+        <h2>Retention and control</h2>
+        <p>
+          Disconnecting clears the stored LinkedIn token and name. The member ID remains pinned. Queued
+          or unresolved jobs stay until resolved. Completed and cancelled jobs retain delivery metadata
+          and a content digest. The deployment owner controls the private store. The member can revoke
+          access in LinkedIn settings. Disconnecting leaves published posts on LinkedIn.
+        </p>
+        <a href="./">Return to Profile Desk</a> ·
+        <a
+          href="https://github.com/harshitgupta31415/profile-desk-starter"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
+    </main>
+  </body>
+</html>

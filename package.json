@@ -1,0 +1,23 @@
+{
+  "name": "profile-desk-starter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A self-hosted, single-profile LinkedIn publishing workspace with a browser-only demo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/demo.mjs",
+    "dev": "node scripts/demo.mjs",
+    "build": "node scripts/build.mjs",
+    "setup": "node scripts/setup.mjs",
+    "pair": "node scripts/pair.mjs",
+    "test": "node --test test.mjs scripts/starter.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1",
+    "sharp": "0.35.6"
+  }
+}

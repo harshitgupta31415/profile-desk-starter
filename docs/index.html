@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Profile Desk · LinkedIn workspace</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use Profile Desk.</noscript>
+    <div id="wait">Opening Profile Desk…</div>
+    <main id="gate" hidden>
+      <div class="gatecard box">
+        <div class="art">
+          <a class="brand" href="./"><img src="mark.svg" alt="" />Profile Desk</a>
+        </div>
+        <div class="pad">
+          <h1>Welcome back<span>.</span></h1>
+          <p>Unlock your personal publishing workspace.</p>
+          <form id="login">
+            <label for="key">Owner key</label
+            ><input type="password" id="key" autocomplete="current-password" required /><button
+              class="primary full"
+            >
+              Open workspace <i data-icon="arrow-right"></i>
+            </button>
+          </form>
+          <details id="pair">
+            <summary>Pair this browser</summary>
+            <p id="pairHelp">
+              Run <code>npm run pair</code> in your local clone. Approve this browser ID and finish
+              within five minutes.
+            </p>
+            <code id="digest"></code><button id="finish">Finish pairing</button>
+          </details>
+          <output id="gateError" role="alert"></output>
+          <div class="flex foot">
+            <a
+              href="https://github.com/harshitgupta31415/profile-desk-starter"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub ↗</a
+            ><a
+              href="https://github.com/harshitgupta31415/profile-desk-starter#setup"
+              target="_blank"
+              rel="noopener"
+              >Setup guide</a
+            ><a href="privacy.html">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="app" hidden>
+      <aside id="rail">
+        <a href="#overview" class="brand"><img src="mark.svg" alt="" />Profile Desk</a>
+        <nav aria-label="Workspace">
+          <div class="over">Workspace</div>
+          <a href="#overview"><i data-icon="layout-dashboard"></i>Overview</a>
+          <a href="#composer"><i data-icon="square-pen"></i>Composer</a>
+          <a href="#queue"><i data-icon="calendar-clock"></i>Queue <small id="badge">0</small></a>
+          <a href="#history"><i data-icon="history"></i>History</a>
+          <div class="over">Manage</div>
+          <a href="#account"><i data-icon="user-round"></i>Account</a>
+          <a href="#limits"><i data-icon="gauge"></i>Usage &amp; limits</a>
+        </nav>
+        <div class="bottom">
+          <a
+            class="git"
+            href="https://github.com/harshitgupta31415/profile-desk-starter"
+            target="_blank"
+            rel="noopener"
+            ><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .6C5.4.6 0 6 0 12.6a12 12 0 0 0 8.2 11.4c.6.1.8-.26.8-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.78.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .6Z"
+              /></svg
+            >View on GitHub<i data-icon="arrow-up-right"></i
+          ></a>
+          <div class="profile flex">
+            <a href="#account" class="person flex"
+              ><span class="avatar">PD</span
+              ><span
+                ><strong class="personName">My workspace</strong
+                ><small id="memberType">Personal profile</small></span
+              ></a
+            >
+            <button class="icon" id="lock" aria-label="Lock workspace" title="Lock workspace">
+              <i data-icon="lock-keyhole"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <button id="veil" aria-label="Close navigation" hidden></button>
+      <div class="content">
+        <header>
+          <button
+            class="icon"
+            id="toggle"
+            aria-label="Toggle navigation"
+            aria-controls="rail"
+            aria-expanded="false"
+          >
+            <i data-icon="menu"></i></button
+          ><span class="crumb">Workspace <i data-icon="chevron-right"></i></span
+          ><strong id="title">Overview</strong>
+          <div class="spacer"></div>
+          <a class="pill" href="#limits"><span class="dot"></span><span id="mode">Preview only</span></a>
+          <button class="icon" title="Refresh dashboard" id="refresh" aria-label="Refresh dashboard">
+            <i data-icon="refresh-cw"></i>
+          </button>
+          <a href="#composer" class="primary compact" id="new"><i data-icon="plus"></i>New post</a>
+        </header>
+        <main id="main">
+          <output id="error" role="alert"></output>
+          <section id="overview" hidden>
+            <div class="hero art">
+              <div class="eyebrow flex">
+                <span class="li">in</span> <span id="linked">Personal workspace</span>
+              </div>
+              <h1 id="greeting">Ready to write<span>?</span></h1>
+              <p id="subhead"></p>
+              <div class="flex">
+                <a href="#composer" class="primary"><i data-icon="square-pen"></i>Compose post</a
+                ><a id="heroLink" href="#account" class="subtle"
+                  >View account <i data-icon="arrow-right"></i
+                ></a>
+              </div>
+            </div>
+            <div id="stats">
+              <a href="#queue" class="box stat"
+                ><div class="tint purple"><i data-icon="clock"></i></div>
+                <div><small>In queue</small><strong id="queued">0</strong></div></a
+              >
+              <a href="#history" class="box stat"
+                ><div class="tint green"><i data-icon="circle-check"></i></div>
+                <div><small>Published</small><strong id="published">0</strong></div></a
+              >
+              <a href="#history" class="box stat"
+                ><div class="tint orange"><i data-icon="circle-alert"></i></div>
+                <div><small>Needs review</small><strong id="review">0</strong></div></a
+              >
+              <a href="#account" class="box stat"
+                ><div class="tint blue"><i data-icon="shield-check"></i></div>
+                <div><small>LinkedIn access</small><strong id="days">Demo</strong></div></a
+              >
+            </div>
+            <div class="columns">
+              <article class="box cal">
+                <div class="top flex">
+                  <h2>Publishing calendar</h2>
+                  <button id="today" class="mini">Today</button>
+                </div>
+                <div class="flex month">
+                  <strong id="month"></strong>
+                  <div class="flex">
+                    <button class="icon" id="prev" aria-label="Previous month">
+                      <i data-icon="chevron-left"></i></button
+                    ><button class="icon" id="next" aria-label="Next month">
+                      <i data-icon="chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="calendar" id="calendar"></div>
+                <div class="legend flex">
+                  <span>Queued</span><span>Published</span><span>Needs review</span>
+                </div>
+              </article>
+              <article class="box upcoming">
+                <div class="top flex">
+                  <h2>Up next</h2>
+                  <a href="#queue">View queue <i data-icon="arrow-right"></i></a>
+                </div>
+                <div id="upcoming"></div>
+              </article>
+            </div>
+          </section>
+          <section id="composer" hidden>
+            <div class="pageTitle">
+              <h1>Compose a post<span>.</span></h1>
+              <p id="composerNote"></p>
+            </div>
+            <div class="columns write">
+              <form id="editor" class="box pad">
+                <div class="flex apart">
+                  <label for="caption">Post text</label><small id="chars">0 / 3,000</small>
+                </div>
+                <textarea
+                  id="caption"
+                  maxlength="3000"
+                  rows="8"
+                  placeholder="What would you like to share?"
+                  required
+                ></textarea>
+                <div class="flex apart">
+                  <label class="upload" for="image"
+                    ><i data-icon="image-up"></i><span id="fileLabel">Add image</span
+                    ><input type="file" accept="image/png,image/jpeg" id="image" /></label
+                  ><button type="button" id="remove" class="mini" hidden>Remove</button
+                  ><button type="button" class="mini" id="sample">Try sample</button>
+                </div>
+                <small>One PNG or JPEG · 3 MB and 24 MP maximum</small>
+                <label id="altLabel" hidden
+                  >Image description<input
+                    type="text"
+                    maxlength="300"
+                    id="alt"
+                    placeholder="Describe your image for screen readers"
+                /></label>
+                <label for="due">Scheduled time <span class="muted">· optional, local time</span></label>
+                <input id="due" type="datetime-local" />
+                <small
+                  >A due time prevents early sends. A scheduler or a manual action must send the
+                  post.</small
+                >
+                <div class="flex actions">
+                  <button type="submit" id="validate"><i data-icon="eye"></i>Check preview</button
+                  ><button type="button" id="save" class="primary" hidden>Queue post</button>
+                </div>
+                <output id="result" role="status"></output>
+              </form>
+              <article class="box pad post">
+                <div class="flex apart">
+                  <h2>Post preview</h2>
+                  <span class="li">in</span>
+                </div>
+                <div class="flex byline">
+                  <span class="avatar">PD</span>
+                  <div>
+                    <strong class="personName"></strong><small id="byTime">Personal profile</small>
+                  </div>
+                </div>
+                <p id="copy">Your text will appear here as you write.</p>
+                <img alt="" id="photo" hidden />
+              </article>
+            </div>
+          </section>
+          <section id="queue" hidden>
+            <div class="pageTitle">
+              <h1>Post queue<span>.</span></h1>
+              <p id="queueNote"></p>
+            </div>
+            <div class="box rows" id="queueList"></div>
+          </section>
+          <section id="history" hidden>
+            <div class="pageTitle">
+              <h1>History<span>.</span></h1>
+              <p>
+                Published, cancelled and unresolved deliveries. Check LinkedIn before resolving any
+                uncertain send.
+              </p>
+            </div>
+            <div class="box rows" id="historyList"></div>
+          </section>
+          <section id="account" hidden>
+            <div class="pageTitle">
+              <h1>Account<span>.</span></h1>
+              <p>
+                One personal LinkedIn profile per deployment. Company Pages cannot be selected as
+                authors.
+              </p>
+            </div>
+            <article class="box pad">
+              <div class="flex">
+                <span class="avatar">PD</span>
+                <div>
+                  <h2 id="who"></h2>
+                  <small id="expiry"></small>
+                </div>
+              </div>
+              <p id="accountNote"></p>
+              <div class="flex actions">
+                <button id="connect" class="primary">Connect LinkedIn</button
+                ><button id="disconnect" hidden>Disconnect</button
+                ><a
+                  id="setup"
+                  class="button"
+                  href="https://github.com/harshitgupta31415/profile-desk-starter#setup"
+                  target="_blank"
+                  rel="noopener"
+                  >Setup guide <i data-icon="arrow-up-right"></i
+                ></a>
+              </div>
+            </article>
+          </section>
+          <section id="limits" hidden>
+            <div class="pageTitle">
+              <h1>Usage &amp; limits<span>.</span></h1>
+              <p>What this workspace can do and where the limits come from.</p>
+            </div>
+            <article class="box limits">
+              <div>
+                <h2>Publishing</h2>
+                <p id="limitMode"></p>
+              </div>
+              <div>
+                <h2>Profile</h2>
+                <p>
+                  One personal LinkedIn account per deployment. Public visibility only. No Page
+                  publishing or multi-account switching.
+                </p>
+              </div>
+              <div>
+                <h2>Text &amp; images</h2>
+                <p>
+                  Up to 3,000 UTF-16 units per post. One JPEG or PNG, up to 3 MB and 24 megapixels. Image
+                  descriptions are required, up to 300 characters. The hosted API converts images to JPEG
+                  and fits them within 2,048 × 2,048 pixels. No video, documents or carousels.
+                </p>
+              </div>
+              <div>
+                <h2>Scheduling</h2>
+                <p>
+                  Choose a future time less than 90 days ahead. A scheduled time only prevents early
+                  delivery. Send manually when due or connect a trusted scheduler. Keep a single sender
+                  per post.
+                </p>
+              </div>
+              <div>
+                <h2>LinkedIn quota</h2>
+                <p id="quota">
+                  Limits vary by app and endpoint. Check posts-CREATE in your app’s Analytics tab. Quotas
+                  reset at midnight UTC. LinkedIn may restrict high-volume posting separately.
+                </p>
+                <a
+                  href="https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits"
+                  target="_blank"
+                  rel="noopener"
+                  >Rate limit guide ↗</a
+                >
+              </div>
+              <div>
+                <h2>Access &amp; storage</h2>
+                <p>
+                  LinkedIn access typically lasts 60 days. Check the expiry on your account and reconnect
+                  during the last week. Browser sessions last up to 30 days. Hosted data must fit in a
+                  single encrypted record under 16 MB, including history and pending images. Your hosting
+                  plan also has usage limits.
+                </p>
+              </div>
+            </article>
+          </section>
+          <footer class="flex">
+            <a
+              href="https://github.com/harshitgupta31415/profile-desk-starter"
+              target="_blank"
+              rel="noopener"
+              >Source on GitHub ↗</a
+            ><a href="#limits">Usage &amp; limits</a><a href="privacy.html">Privacy</a>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <script src="desk.js"></script>
+  </body>
+</html>
