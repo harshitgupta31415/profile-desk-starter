@@ -2,7 +2,9 @@
 
 **A personal LinkedIn publishing dashboard you can run yourself.** Draft a post, preview an image, plan dates on a calendar and review your queue. Each hosted copy serves a single member.
 
-[Try the browser demo](https://harshitgupta31415.github.io/profile-desk-starter/) · [Use this template](https://github.com/harshitgupta31415/profile-desk-starter/generate) · [Setup](#setup) · [Limits](#limits) · [API guide](API.md)
+**[Live dashboard on Vercel](https://profile-desk-one.vercel.app/)** · Owner sign-in required
+
+[Try the demo without signing in](https://harshitgupta31415.github.io/profile-desk-starter/) · [Use this template](https://github.com/harshitgupta31415/profile-desk-starter/generate) · [Setup](#setup) · [Limits](#limits) · [API guide](API.md)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fharshitgupta31415%2Fprofile-desk-starter)
 
