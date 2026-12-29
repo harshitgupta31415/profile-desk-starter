@@ -7,7 +7,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseEnv } from 'node:util'
-import { route } from '../api/desk.mjs'
 
 const script = (name) => fileURLToPath(new URL(name + '.mjs', import.meta.url))
 test('setup generates distinct private keys once, with no keys in the terminal', async (t) => {
@@ -80,28 +79,3 @@ test(
       assert.equal((await fetch(origin + '/' + path)).status, 200)
   },
 )
-test('missing, weak and duplicated production keys fail before storage', async () => {
-  Object.assign(process.env, { ORIGIN: 'https://example.com', DESK_KEY: '', DESK_ADMIN: '' })
-  const res = {
-    setHeader() {},
-    status(n) {
-      this.code = n
-      return this
-    },
-    json() {},
-  }
-  let touched = false
-  for (const val of ['', 'test', '0'.repeat(64)]) {
-    process.env.DESK_KEY = val
-    process.env.DESK_ADMIN = val
-    await route(
-      { query: { action: 'status' }, headers: { host: 'example.com' }, method: 'POST' },
-      res,
-      () => {
-        touched = true
-      },
-    )
-    assert.equal(res.code, 503)
-    assert.equal(touched, false)
-  }
-})

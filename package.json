@@ -14,6 +14,7 @@
     "build": "node scripts/build.mjs",
     "setup": "node scripts/setup.mjs",
     "pair": "node scripts/pair.mjs",
+    "test:demo": "node --test scripts/starter.test.mjs",
     "test": "node --test test.mjs scripts/starter.test.mjs"
   },
   "dependencies": {

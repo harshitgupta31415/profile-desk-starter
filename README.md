@@ -93,6 +93,8 @@ Use **Check preview** to validate a draft without saving or sending it. Check th
 
 ## Development
 
+Run `npm run test:demo` with just Node to check the static server and local setup. To test the hosted API and build the production interface, run the following commands.
+
 ```sh
 npm ci
 npm test

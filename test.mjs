@@ -190,3 +190,29 @@ test('single-use browser pairing, session isolation and logout', async () => {
   assert.equal((await call('logout', {}, '', cookie)).code, 200)
   assert.equal((await call('status', {}, '', cookie)).code, 401)
 })
+
+test('missing, weak and duplicated production keys fail before storage', async () => {
+  Object.assign(process.env, { ORIGIN: 'https://example.com', DESK_KEY: '', DESK_ADMIN: '' })
+  const res = {
+    setHeader() {},
+    status(n) {
+      this.code = n
+      return this
+    },
+    json() {},
+  }
+  let touched = false
+  for (const val of ['', 'test', '0'.repeat(64)]) {
+    process.env.DESK_KEY = val
+    process.env.DESK_ADMIN = val
+    await route(
+      { query: { action: 'status' }, headers: { host: 'example.com' }, method: 'POST' },
+      res,
+      () => {
+        touched = true
+      },
+    )
+    assert.equal(res.code, 503)
+    assert.equal(touched, false)
+  }
+})
